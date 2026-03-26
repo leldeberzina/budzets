@@ -1,0 +1,130 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+h1 {
+    color: #11054b;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input, select, button {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* Tabulas stils */
+table {
+    border-collapse: collapse;
+    width: 90%;
+    table-layout: auto;
+}
+
+th, td {
+    border: 1px solid #b6c7ff;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+tr {
+    height: 40px;
+}
+
+/* Krāsas ienākumiem un izdevumiem */
+.income {
+    background-color: #d4edda;
+    color: hsl(134, 69%, 15%);
+}
+
+.expense {
+    background-color: #fde8ea;
+    color: #490b11;
+}
+
+/* Bilance */
+.balance {
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #2c3e50;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #cce5ff;  
+    display: inline-block;
+}
+
+/* Dzēšanas poga */
+.delete-btn {
+    background-color: #5a0a12;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+a {
+    text-decoration: none;
+    color: blue;
+}
+.income {
+    background-color: #d4edda;   
+    color: #155724;              
+}
+
+.expense {
+    background-color: #f8d7da;   
+    color: #721c24;              
+}
+
+/* Vispārīgais pogas stils */
+.btn {
+    padding: 8px 16px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 8px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+/* Visi - zila */
+.btn-all {
+    background-color: #27578a;  /* skaista zila */
+}
+
+.btn-all:hover {
+    background-color: #001f41;
+}
+
+/* Ienākumi - zaļa */
+.btn-income {
+    background-color: #318144;  /* zaļa */
+}
+
+.btn-income:hover {
+    background-color: #093a14;
+}
+
+/* Izdevumi - sarkana */
+.btn-expense {
+    background-color: #9c2833;  /* sarkana */
+}
+
+.btn-expense:hover {
+    background-color: #250105;
+}

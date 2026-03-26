@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Budžeta plānotājs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Budžeta plānotājs</h1>
+
+    <form action="/pievienot" method="POST">
+        <select name="tips">
+            <option value="Ienākums">Ienākums</option>
+            <option value="Izdevums">Izdevums</option>
+        </select>
+        <input type="number" name="summa" placeholder="Summa" step="0.01" required>
+        <input type="text" name="apraksts" placeholder="Apraksts" required>
+        <button type="submit">Pievienot</button>
+    </form>
+
+    <hr>
+
+    <h2>Bilance: <span class="balance">{{ bilance }} €</span></h2>
+
+    <a href="/" class="btn btn-all">Visi</a> |
+    <a href="/ienakumi" class="btn btn-income">Ienākumi</a> |
+    <a href="/izdevumi" class="btn btn-expense">Izdevumi</a>
+
+    <h2>Ieraksti:</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Tips</th>
+                <th>Apraksts</th>
+                <th>Summa</th>
+                <th>Datums</th>
+                <th>Darbība</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ier in dati %}
+            <tr class="{% if ier.tips == 'Ienākums' %}income{% else %}expense{% endif %}">
+                <td>{{ ier.tips }}</td>
+                <td>{{ ier.apraksts }}</td>
+                <td>{{ ier.summa }} €</td>
+                <td>{{ ier.datums }}</td>
+                <td>
+                    <form action="/dzest/{{ loop.index0 }}" method="get" style="display:inline;">
+                        <button class="delete-btn" onclick="return confirm('Vai tiešām dzēst šo ierakstu?')">Dzēst</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
