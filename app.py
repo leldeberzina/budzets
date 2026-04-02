@@ -10,7 +10,7 @@ dati = []
 def saglabat():
     with open('dati.csv', 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
-        writer.writerow(["tips", "summa", "apraksts", "datums"])  
+        writer.writerow(["tips", "summa", "apraksts", "datums"])  #pirmā rinda (kolonnu nosaukumi)
         for ier in dati:
             writer.writerow([
                 ier["tips"],   
@@ -23,21 +23,21 @@ def saglabat():
 # Funkcija, kas ielādē csv
 def ieladet():
     try:
-        with open('dati.csv', 'r', encoding='utf-8') as f:
-            reader = csv.reader(f)
-            next(reader)  # izlaiž header
+        with open('dati.csv', 'r', encoding='utf-8') as f: # Atver failu "dati.csv" lasīšanas režīmā (r)
+            reader = csv.reader(f) # Izveido lasītāju, kas nolasa csv failu pa rindām
+            next(reader)  # Izlaiž header
 
-            for row in reader:
-                if len(row) < 4: 
+            for row in reader: 
+                if len(row) < 4: # Pārbauda, vai rindā ir pietiekami daudz datu (vismaz 4 kolonnas).
                     continue
 
-                dati.append({
+                dati.append({ # Pievieno jaunu ierakstu sarakstam "dati"
                     "tips": row[0],
-                    "summa": float(row[1]),
+                    "summa": float(row[1]), # Summa, pārveidota par skaitli (float).
                     "apraksts": row[2],
                     "datums": row[3]
                 })
-    except FileNotFoundError:
+    except FileNotFoundError: # Ja fails dati.csv neeksistē
         pass
 
 # ielādē datus startā
@@ -45,20 +45,20 @@ ieladet()
 
 #_____________________________________________________________________________________
 # Galvenā lapa 
-@app.route('/')
+@app.route('/') # Funkcija tiks izpildīta, kad lietotājs atver galveno lapu
 def index():
-    bilance = 0
+    bilance = 0 # Mainīgais "bilance"
 
     for ier in dati:
         if ier["tips"] == "Ienākums":
-            bilance += ier["summa"]
+            bilance += ier["summa"] # Ja ieraksts ir ienākums, pieskaita summu bilancei
         else:
-            bilance -= ier["summa"]
+            bilance -= ier["summa"] # Ja ieraksts ir izdevums, atņem summu bilancei
 
-    ienakumi = [x for x in dati if x["tips"] == "Ienākums"]
-    izdevumi = [x for x in dati if x["tips"] == "Izdevums"]
+    ienakumi = [x for x in dati if x["tips"] == "Ienākums"] # Izveido jaunu sarakstu tikai ar ienākumiem.
+    izdevumi = [x for x in dati if x["tips"] == "Izdevums"] # Izveido jaunu sarakstu tikai ar izdevumiem.
 
-    return render_template(
+    return render_template( # Atgriež HTML lapu, kas tiks parādīta lietotājam
         "index.html",
         dati=dati,
         bilance=bilance,
@@ -77,18 +77,18 @@ def pievienot():
     try:
         summa_skaitlis = float(summa)
 
-        if summa_skaitlis <= 0 or apraksts.strip() == "":  # ✅ uzlabota validācija
-            return redirect('/')
+        if summa_skaitlis <= 0 or apraksts.strip() == "":  # Pārbauda, vai summa ir lielāka par 0, vai apraksts nav tukšs
+            return redirect('/') # Ja dati nav derīgi, atgriežas uz galveno lapu
 
         ieraksts = {
-            "tips": tips,
-            "summa": summa_skaitlis,
-            "apraksts": apraksts,
-            "datums": date.today()
+            "tips": tips, # Saglabā tipu
+            "summa": summa_skaitlis, # Saglabā summu
+            "apraksts": apraksts, # Saglabā aprakstu
+            "datums": date.today() # Pievieno šodienas datumu
         }
 
-        dati.append(ieraksts)
-        saglabat()
+        dati.append(ieraksts) # Pievieno ierakstu sarakstam
+        saglabat() # Saglabā visus datus CSV failā
 
     except ValueError:
         print("Kļūda: ievadi skaitli!")
@@ -97,11 +97,11 @@ def pievienot():
 
 #_____________________________________________________________________________________
 # Dzēš ierakstus
-@app.route('/dzest/<int:index>')
+@app.route('/dzest/<int:index>') 
 def dzest(index):
     if index < len(dati):
-        dati.pop(index)
-        saglabat()
+        dati.pop(index) # Dzēš ierakstu no saraksta pēc indeksa
+        saglabat() # Saglabā izmaiņas 
 
     return redirect('/')
 
